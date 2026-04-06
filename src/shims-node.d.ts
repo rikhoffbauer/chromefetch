@@ -2,7 +2,7 @@ declare module 'node:fs/promises' {
   export function mkdtemp(prefix: string): Promise<string>;
   export function readFile(path: string | URL, encoding: 'utf8'): Promise<string>;
   export function rm(path: string, options?: { recursive?: boolean; force?: boolean }): Promise<void>;
-  export function stat(path: string): Promise<{ isFile(): boolean }>;
+  export function stat(path: string): Promise<{ isFile(): boolean; mtimeMs: number }>;
   export function copyFile(src: string, dest: string): Promise<void>;
 }
 
@@ -38,6 +38,10 @@ declare module 'node:crypto' {
     update(data: Uint8Array): Buffer;
     final(): Buffer;
   };
+  export function createHash(algorithm: string): {
+    update(data: string | Uint8Array): { digest(): Buffer };
+    digest(): Buffer;
+  };
   export function pbkdf2Sync(
     password: string,
     salt: string,
@@ -46,7 +50,6 @@ declare module 'node:crypto' {
     digest: string
   ): Buffer;
 }
-
 
 declare class Buffer extends Uint8Array {
   static alloc(size: number, fill?: number): Buffer;

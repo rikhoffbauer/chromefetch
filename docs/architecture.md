@@ -58,12 +58,22 @@ Trade-off:
 - not a general browser-grade DOM parser,
 - biased toward structured script payload extraction rather than arbitrary selector queries.
 
+### 6. mtime-based cookie cache
+
+The cookie store caches decrypted cookies and invalidates that cache when the cookie SQLite file modification time changes.
+
+Why:
+
+- avoids stale cookie state during long-lived use,
+- avoids re-reading and re-decrypting on every request,
+- keeps behavior deterministic and easy to reason about.
+
 ## Module layout
 
 ```text
 src/
   chrome/
-    cookies.ts      Cookie DB resolution, sqlite reads, matching rules
+    cookies.ts      Cookie DB resolution, sqlite reads, matching rules, cache invalidation
     decrypt.ts      macOS Chrome AES-CBC cookie decryption
     keychain.ts     keytar-based Keychain lookup
   html/
@@ -80,11 +90,13 @@ src/
 ```text
 profilePath
   -> resolve cookie DB path
+  -> stat cookie DB for mtime
   -> copy DB to temp dir
   -> query with sqlite3 -json
   -> load keychain password via keytar
   -> derive AES key
   -> decrypt encrypted_value when value is empty
+  -> strip optional domain-hash prefix from plaintext
   -> normalize cookie records
   -> match cookies against request URL
   -> join into Cookie header
