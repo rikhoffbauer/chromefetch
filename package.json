@@ -1,0 +1,55 @@
+{
+  "name": "chrome-profile-fetch",
+  "version": "0.1.0",
+  "description": "macOS Chrome-profile-aware fetch and HTML app-state extraction for Bun and Node.js.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17.0",
+    "bun": ">=1.0.0"
+  },
+  "scripts": {
+    "clean": "rm -rf dist .tmp coverage",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:types": "tsc -p tsconfig.types.json",
+    "build": "bun run clean && bun run build:esm && bun run build:cjs && bun run build:types",
+    "test": "bun run build && node --test test/**/*.test.mjs",
+    "test:bun": "bun test",
+    "test:node": "bun run build && node --test test/**/*.test.mjs",
+    "check": "bun run build && bun run test:node"
+  },
+  "dependencies": {
+    "keytar": "^7.9.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "keywords": [
+    "chrome",
+    "cookies",
+    "fetch",
+    "bun",
+    "node",
+    "macos",
+    "html",
+    "nextjs",
+    "remix"
+  ]
+}
