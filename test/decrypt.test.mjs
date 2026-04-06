@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCipheriv } from 'node:crypto';
+import { createCipheriv, createHash } from 'node:crypto';
 import { decryptChromeCookieValue, deriveChromeCookieKey } from '../dist/esm/index.js';
 
 const IV = Buffer.alloc(16, 0x20);
@@ -18,4 +18,13 @@ test('decryptChromeCookieValue decrypts Chrome-style AES-CBC payloads', () => {
   const encrypted = encryptLikeChrome(plaintext, key);
   const decrypted = decryptChromeCookieValue(encrypted, key);
   assert.equal(decrypted, plaintext);
+});
+
+test('decryptChromeCookieValue strips the host hash prefix when present', () => {
+  const key = deriveChromeCookieKey('peanutbutter');
+  const hostKey = '.example.com';
+  const plaintext = Buffer.concat([createHash('sha256').update(hostKey).digest(), Buffer.from('session-token', 'utf8')]);
+  const encrypted = encryptLikeChrome(plaintext, key);
+  const decrypted = decryptChromeCookieValue(encrypted, key, hostKey);
+  assert.equal(decrypted, 'session-token');
 });
