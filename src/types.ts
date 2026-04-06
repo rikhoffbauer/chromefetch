@@ -37,6 +37,8 @@ export interface RawChromeCookieRecord {
 
 export interface ChromeCookie {
   domain: string;
+  /** True when the cookie was set without a Domain attribute and must only match the exact host. */
+  hostOnly: boolean;
   topFrameSite?: string | null;
   name: string;
   value: string;
@@ -64,6 +66,10 @@ export interface CreateChromeProfileFetchOptions extends ChromeProfileOptions {
    * Defaults to false.
    */
   mergeWithExistingCookieHeader?: boolean;
+  /**
+   * When true, updates the in-memory cookie jar from Set-Cookie response headers. Defaults to true.
+   */
+  captureSetCookieHeaders?: boolean;
 }
 
 export interface ScriptTag {
