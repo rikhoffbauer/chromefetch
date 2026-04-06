@@ -29,11 +29,12 @@
     "build:esm": "tsc -p tsconfig.esm.json",
     "build:cjs": "tsc -p tsconfig.cjs.json",
     "build:types": "tsc -p tsconfig.types.json",
-    "build": "bun run clean && bun run build:esm && bun run build:cjs && bun run build:types",
-    "test": "bun run build && node --test test/**/*.test.mjs",
+    "build:cjs:meta": "node ./scripts/write-cjs-package-json.mjs",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs && npm run build:types && npm run build:cjs:meta",
+    "test": "npm run build && node --test test/**/*.test.mjs",
     "test:bun": "bun test",
-    "test:node": "bun run build && node --test test/**/*.test.mjs",
-    "check": "bun run build && bun run test:node"
+    "test:node": "npm run build && node --test test/**/*.test.mjs",
+    "check": "npm run build && npm run test:node"
   },
   "dependencies": {
     "keytar": "^7.9.0"
