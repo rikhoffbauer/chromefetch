@@ -1,3 +1,4 @@
+import { stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
   type ChromeCookie,
@@ -14,6 +15,8 @@ const COOKIE_PATH_CANDIDATES = ['Network/Cookies', 'Cookies'];
 export class ChromeCookieStore {
   private readonly options: ChromeProfileOptions;
   private cookies: ChromeCookie[] | null = null;
+  private cachedCookieDbPath: string | null = null;
+  private cookieDbMtimeMs: number | null = null;
   private decryptionKey: Buffer | null = null;
 
   public constructor(options: ChromeProfileOptions) {
@@ -25,47 +28,50 @@ export class ChromeCookieStore {
   }
 
   public async refresh(): Promise<void> {
-    this.cookies = await this.loadCookies();
+    await this.loadCookies(true);
   }
 
   public async getCookies(): Promise<ChromeCookie[]> {
-    if (this.options.reloadCookiesOnEachRequest || this.cookies === null) {
-      await this.refresh();
-    }
-
-    return this.cookies ?? [];
+    return await this.loadCookies(this.options.reloadCookiesOnEachRequest);
   }
 
   public async getCookieHeader(url: URL | string, options: CookieMatchOptions = {}): Promise<string> {
-    const matched = await this.getMatchingCookies(url, options);
-    return matched.map((cookie) => `${cookie.name}=${cookie.value}`).join('; ');
+    return buildCookieHeader(await this.getCookies(), url, options);
   }
 
   public async getMatchingCookies(url: URL | string, options: CookieMatchOptions = {}): Promise<ChromeCookie[]> {
-    const target = typeof url === 'string' ? new URL(url) : url;
-    const cookies = await this.getCookies();
-    const now = options.now ?? new Date();
-    const hostname = normalizeHost(target.hostname);
-    const isHttps = target.protocol === 'https:';
-    const requestPath = normalizePath(target.pathname);
-    const topFrameSite = options.topFrameSite ?? this.options.topFrameSite;
-
-    return cookies
-      .filter((cookie) => cookieMatchesUrl(cookie, { hostname, requestPath, isHttps, now, topFrameSite }))
-      .sort(compareCookiesForHeaderOrder);
+    return matchChromeCookies(await this.getCookies(), url, options);
   }
 
-  private async loadCookies(): Promise<ChromeCookie[]> {
-    const cookieDbPath = await resolveCookieDbPath(this.options.profilePath, this.options.cookieDbPath);
+  protected async loadCookies(forceReload = false): Promise<ChromeCookie[]> {
+    const cookieDbPath = await this.getCookieDbPath();
+    const nextMtimeMs = await getFileMtimeMs(cookieDbPath);
+
+    if (!forceReload && this.cookies !== null && this.cookieDbMtimeMs === nextMtimeMs) {
+      return this.cookies;
+    }
+
     const rawRows = await readCookiesFromSqlite(cookieDbPath);
     const key = await this.getOrCreateDecryptionKey();
 
-    return rawRows
+    this.cookies = rawRows
       .map((row) => toChromeCookie(row, key))
       .filter((cookie): cookie is ChromeCookie => cookie !== null);
+    this.cookieDbMtimeMs = nextMtimeMs;
+
+    return this.cookies;
   }
 
-  private async getOrCreateDecryptionKey(): Promise<Buffer> {
+  protected async getCookieDbPath(): Promise<string> {
+    if (this.cachedCookieDbPath !== null) {
+      return this.cachedCookieDbPath;
+    }
+
+    this.cachedCookieDbPath = await resolveCookieDbPath(this.options.profilePath, this.options.cookieDbPath);
+    return this.cachedCookieDbPath;
+  }
+
+  protected async getOrCreateDecryptionKey(): Promise<Buffer> {
     if (this.decryptionKey) {
       return this.decryptionKey;
     }
@@ -96,6 +102,29 @@ export async function resolveCookieDbPath(profilePath: string, explicitPath?: st
   );
 }
 
+export function matchChromeCookies(
+  cookies: ChromeCookie[],
+  url: URL | string,
+  options: CookieMatchOptions = {}
+): ChromeCookie[] {
+  const target = typeof url === 'string' ? new URL(url) : url;
+  const now = options.now ?? new Date();
+  const hostname = normalizeHost(target.hostname);
+  const isHttps = target.protocol === 'https:';
+  const requestPath = normalizePath(target.pathname);
+  const topFrameSite = options.topFrameSite;
+
+  return cookies
+    .filter((cookie) => cookieMatchesUrl(cookie, { hostname, requestPath, isHttps, now, topFrameSite }))
+    .sort(compareCookiesForHeaderOrder);
+}
+
+export function buildCookieHeader(cookies: ChromeCookie[], url: URL | string, options: CookieMatchOptions = {}): string {
+  return matchChromeCookies(cookies, url, options)
+    .map((cookie) => `${cookie.name}=${cookie.value}`)
+    .join('; ');
+}
+
 async function readCookiesFromSqlite(cookieDbPath: string): Promise<RawChromeCookieRecord[]> {
   return await withTemporaryCopy(cookieDbPath, async (tempDbPath) => {
     const columns = await getCookieColumns(tempDbPath);
@@ -120,6 +149,7 @@ async function readCookiesFromSqlite(cookieDbPath: string): Promise<RawChromeCoo
     const query = `SELECT ${selectColumns} FROM cookies;`;
     const output = await execFileText('sqlite3', ['-json', tempDbPath, query]);
     const parsed = output.trim() === '' ? [] : JSON.parse(output);
+
     if (!Array.isArray(parsed)) {
       throw new Error('Unexpected sqlite3 JSON output when reading Chrome cookies.');
     }
@@ -143,7 +173,8 @@ async function getCookieColumns(cookieDbPath: string): Promise<Set<string>> {
 }
 
 function toChromeCookie(row: RawChromeCookieRecord, key: Buffer): ChromeCookie | null {
-  const domain = normalizeHost(row.host_key);
+  const normalizedHostKey = normalizeHost(row.host_key);
+  const domain = normalizedHostKey;
   if (!domain || !row.name) {
     return null;
   }
@@ -152,11 +183,12 @@ function toChromeCookie(row: RawChromeCookieRecord, key: Buffer): ChromeCookie |
   const encryptedValueHex = row.encrypted_value_hex ?? '';
   let value = rawValue;
   if (!value && encryptedValueHex) {
-    value = decryptChromeCookieValue(encryptedValueHex, key);
+    value = decryptChromeCookieValue(encryptedValueHex, key, row.host_key);
   }
 
   return {
     domain,
+    hostOnly: !String(row.host_key).trim().startsWith('.'),
     topFrameSite: row.top_frame_site_key ?? null,
     name: row.name,
     value,
@@ -177,6 +209,10 @@ function toChromeCookie(row: RawChromeCookieRecord, key: Buffer): ChromeCookie |
   };
 }
 
+async function getFileMtimeMs(path: string): Promise<number> {
+  return (await stat(path)).mtimeMs;
+}
+
 interface CookieMatchContext {
   hostname: string;
   requestPath: string;
@@ -194,7 +230,7 @@ function cookieMatchesUrl(cookie: ChromeCookie, context: CookieMatchContext): bo
     return false;
   }
 
-  if (!domainMatches(cookie.domain, context.hostname)) {
+  if (!domainMatches(cookie, context.hostname)) {
     return false;
   }
 
@@ -207,7 +243,7 @@ function cookieMatchesUrl(cookie: ChromeCookie, context: CookieMatchContext): bo
       return false;
     }
 
-    if (normalizeHost(cookie.topFrameSite) !== normalizeHost(context.topFrameSite)) {
+    if (normalizeSiteForComparison(cookie.topFrameSite) !== normalizeSiteForComparison(context.topFrameSite)) {
       return false;
     }
   }
@@ -215,10 +251,15 @@ function cookieMatchesUrl(cookie: ChromeCookie, context: CookieMatchContext): bo
   return true;
 }
 
-function domainMatches(cookieDomain: string, hostname: string): boolean {
-  const normalizedCookieDomain = normalizeHost(cookieDomain);
+function domainMatches(cookie: ChromeCookie, hostname: string): boolean {
+  const normalizedCookieDomain = normalizeHost(cookie.domain);
   const bareCookieDomain = stripLeadingDot(normalizedCookieDomain);
-  if (normalizedCookieDomain === hostname || bareCookieDomain === hostname) {
+
+  if (cookie.hostOnly) {
+    return hostname === bareCookieDomain;
+  }
+
+  if (hostname === bareCookieDomain) {
     return true;
   }
 
@@ -226,10 +267,6 @@ function domainMatches(cookieDomain: string, hostname: string): boolean {
 }
 
 function pathMatches(cookiePath: string, requestPath: string): boolean {
-  if (cookiePath === '/') {
-    return true;
-  }
-
   if (requestPath === cookiePath) {
     return true;
   }
@@ -242,27 +279,44 @@ function pathMatches(cookiePath: string, requestPath: string): boolean {
     return true;
   }
 
-  return requestPath.charAt(cookiePath.length) === '/';
-}
-
-function normalizePath(pathname: string | null | undefined): string {
-  if (!pathname || pathname === '') {
-    return '/';
-  }
-
-  return pathname.startsWith('/') ? pathname : `/${pathname}`;
+  return requestPath[cookiePath.length] === '/';
 }
 
 function compareCookiesForHeaderOrder(left: ChromeCookie, right: ChromeCookie): number {
-  if (left.path.length !== right.path.length) {
-    return right.path.length - left.path.length;
+  const byPathLength = right.path.length - left.path.length;
+  if (byPathLength !== 0) {
+    return byPathLength;
   }
 
-  const leftTime = left.creationDate?.getTime() ?? 0;
-  const rightTime = right.creationDate?.getTime() ?? 0;
-  return leftTime - rightTime;
+  const leftCreation = left.creationDate?.getTime() ?? 0;
+  const rightCreation = right.creationDate?.getTime() ?? 0;
+  return leftCreation - rightCreation;
+}
+
+function normalizePath(pathname: string): string {
+  return pathname.startsWith('/') ? pathname : `/${pathname}`;
+}
+
+function normalizeSiteForComparison(value: string): string {
+  try {
+    return new URL(value).origin.toLowerCase();
+  } catch {
+    return normalizeHost(value);
+  }
 }
 
 function toBoolean(value: number | string | null | undefined): boolean {
-  return Number(value ?? 0) === 1;
+  if (typeof value === 'boolean') {
+    return value;
+  }
+
+  if (typeof value === 'number') {
+    return value !== 0;
+  }
+
+  if (typeof value === 'string') {
+    return value !== '' && value !== '0';
+  }
+
+  return false;
 }
