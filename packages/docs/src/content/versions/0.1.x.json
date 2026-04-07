@@ -1,0 +1,76 @@
+{
+  "sidebar": [
+    {
+      "label": "Guide",
+      "items": [
+        {
+          "label": "Overview",
+          "slug": "index"
+        },
+        {
+          "label": "Architecture",
+          "slug": "guides/architecture"
+        },
+        {
+          "label": "HTML extraction",
+          "slug": "guides/html-extraction"
+        },
+        {
+          "label": "API overview",
+          "slug": "reference/api"
+        }
+      ]
+    },
+    {
+      "label": "API reference",
+      "collapsed": false,
+      "items": [
+        {
+          "collapsed": true,
+          "label": "Classes",
+          "autogenerate": {
+            "collapsed": true,
+            "directory": "reference/generated/classes"
+          }
+        },
+        {
+          "collapsed": true,
+          "label": "Interfaces",
+          "autogenerate": {
+            "collapsed": true,
+            "directory": "reference/generated/interfaces"
+          }
+        },
+        {
+          "collapsed": true,
+          "label": "Type Aliases",
+          "autogenerate": {
+            "collapsed": true,
+            "directory": "reference/generated/type-aliases"
+          }
+        },
+        {
+          "collapsed": true,
+          "label": "Functions",
+          "autogenerate": {
+            "collapsed": true,
+            "directory": "reference/generated/functions"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Project",
+      "items": [
+        {
+          "label": "Changelog",
+          "link": "/changelog",
+          "attrs": {
+            "data-sl-changelogs-link-base": "changelog",
+            "data-sl-changelogs-link-type": "all"
+          }
+        }
+      ]
+    }
+  ]
+}

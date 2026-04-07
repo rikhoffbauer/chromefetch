@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "jsx": "preserve",
+    "types": ["astro/client"]
+  },
+  "include": ["astro.config.mjs", "src/**/*.ts", "src/**/*.mts", "src/**/*.md", "src/**/*.mdx"]
+}
