@@ -3,6 +3,7 @@ coverage/
 node_modules/
 
 packages/*/dist/
+packages/*/.astro/
 packages/*/coverage/
 packages/*/node_modules/
 packages/*/.tmp/

@@ -16,7 +16,6 @@
   },
   "files": [
     "dist",
-    "docs",
     "README.md",
     "LICENSE"
   ],
@@ -40,17 +39,6 @@
     "keytar": "^7.9.0"
   },
   "devDependencies": {
-    "starlight": "^0.3.9",
-    "starlight-changelogs": "^0.5.0",
-    "starlight-copy-button": "github:dionysuzx/starlight-copy-button",
-    "starlight-github-alerts": "^0.2.0",
-    "starlight-heading-badges": "^0.7.0",
-    "starlight-links-validator": "^0.22.0",
-    "starlight-llms-txt": "^0.8.0",
-    "starlight-page-actions": "^0.5.0",
-    "starlight-plugin-icons": "^1.1.6",
-    "starlight-typedoc": "^0.21.5",
-    "starlight-versions": "^0.8.1",
     "typescript": "^5.8.3"
   },
   "keywords": [
