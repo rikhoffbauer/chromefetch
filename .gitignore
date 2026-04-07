@@ -1,6 +1,8 @@
 dist/
 coverage/
 node_modules/
-bun.lock
-# autocommit (added)
-scripts/
+
+packages/*/dist/
+packages/*/coverage/
+packages/*/node_modules/
+packages/*/.tmp/

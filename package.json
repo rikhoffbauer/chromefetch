@@ -1,56 +1,18 @@
 {
-  "name": "chrome-profile-fetch",
-  "version": "0.1.0",
-  "description": "macOS Chrome-profile-aware fetch and HTML app-state extraction for Bun and Node.js.",
+  "name": "chromefetch",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "description": "Bun workspace monorepo for chrome-profile-fetch and related packages.",
   "license": "MIT",
   "type": "module",
-  "main": "./dist/cjs/index.js",
-  "module": "./dist/esm/index.js",
-  "types": "./dist/types/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/types/index.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js"
-    }
-  },
-  "files": [
-    "dist",
-    "docs",
-    "README.md",
-    "LICENSE"
-  ],
-  "engines": {
-    "node": ">=18.17.0",
-    "bun": ">=1.0.0"
-  },
   "scripts": {
-    "clean": "rm -rf dist .tmp coverage",
-    "build:esm": "tsc -p tsconfig.esm.json",
-    "build:cjs": "tsc -p tsconfig.cjs.json",
-    "build:types": "tsc -p tsconfig.types.json",
-    "build:cjs:meta": "node ./scripts/write-cjs-package-json.mjs",
-    "build": "npm run clean && npm run build:esm && npm run build:cjs && npm run build:types && npm run build:cjs:meta",
-    "test": "npm run build && node --test test/**/*.test.mjs",
-    "test:bun": "bun test",
-    "test:node": "npm run build && node --test test/**/*.test.mjs",
-    "check": "npm run build && npm run test:node"
-  },
-  "dependencies": {
-    "keytar": "^7.9.0"
-  },
-  "devDependencies": {
-    "typescript": "^5.8.3"
-  },
-  "keywords": [
-    "chrome",
-    "cookies",
-    "fetch",
-    "bun",
-    "node",
-    "macos",
-    "html",
-    "nextjs",
-    "remix"
-  ]
+    "build": "cd packages/chrome-profile-fetch && bun run build",
+    "test": "cd packages/chrome-profile-fetch && bun run test",
+    "test:bun": "cd packages/chrome-profile-fetch && bun run test:bun",
+    "test:node": "cd packages/chrome-profile-fetch && bun run test:node",
+    "check": "cd packages/chrome-profile-fetch && bun run check"
+  }
 }
+
