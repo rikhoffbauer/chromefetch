@@ -1,0 +1,67 @@
+{
+  "name": "chrome-profile-fetch",
+  "version": "0.1.0",
+  "description": "macOS Chrome-profile-aware fetch and HTML app-state extraction for Bun and Node.js.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17.0",
+    "bun": ">=1.0.0"
+  },
+  "scripts": {
+    "clean": "rm -rf dist .tmp coverage",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:types": "tsc -p tsconfig.types.json",
+    "build:cjs:meta": "node ./scripts/write-cjs-package-json.mjs",
+    "build": "bun run clean && bun run build:esm && bun run build:cjs && bun run build:types && bun run build:cjs:meta",
+    "test": "bun run build && node --test test/**/*.test.mjs",
+    "test:bun": "bun test",
+    "test:node": "bun run build && node --test test/**/*.test.mjs",
+    "check": "bun run build && bun run test:node"
+  },
+  "dependencies": {
+    "keytar": "^7.9.0"
+  },
+  "devDependencies": {
+    "starlight": "^0.3.9",
+    "starlight-changelogs": "^0.5.0",
+    "starlight-copy-button": "github:dionysuzx/starlight-copy-button",
+    "starlight-github-alerts": "^0.2.0",
+    "starlight-heading-badges": "^0.7.0",
+    "starlight-links-validator": "^0.22.0",
+    "starlight-llms-txt": "^0.8.0",
+    "starlight-page-actions": "^0.5.0",
+    "starlight-plugin-icons": "^1.1.6",
+    "starlight-typedoc": "^0.21.5",
+    "starlight-versions": "^0.8.1",
+    "typescript": "^5.8.3"
+  },
+  "keywords": [
+    "chrome",
+    "cookies",
+    "fetch",
+    "bun",
+    "node",
+    "macos",
+    "html",
+    "nextjs",
+    "remix"
+  ]
+}
