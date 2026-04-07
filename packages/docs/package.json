@@ -12,7 +12,7 @@
   "dependencies": {
     "@astrojs/starlight": "^0.38.3",
     "astro": "^6.1.4",
-    "chrome-profile-fetch": "workspace:*",
+    "chromefetch": "workspace:*",
     "starlight-changelogs": "^0.5.0",
     "starlight-copy-button": "github:dionysuzx/starlight-copy-button",
     "starlight-github-alerts": "^0.2.0",

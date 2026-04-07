@@ -13,7 +13,7 @@ const changelogs = defineCollection({
     {
       provider: 'changeset',
       base: 'changelog',
-      changelog: '../chrome-profile-fetch/CHANGELOG.md'
+      changelog: '../chromefetch/CHANGELOG.md'
     }
   ])
 });

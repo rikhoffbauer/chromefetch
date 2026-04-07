@@ -25,6 +25,6 @@ jobs:
       - run: bun run test:bun
       - run: bun run test:node
       - run: npm publish --provenance --access public
-        working-directory: packages/chrome-profile-fetch
+        working-directory: packages/chromefetch
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

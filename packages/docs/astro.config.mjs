@@ -21,7 +21,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'chromefetch',
-      description: 'Documentation for the chrome-profile-fetch library.',
+      description: 'Documentation for the chromefetch library.',
       defaultLocale: 'root',
       lastUpdated: true,
       social: [{
@@ -47,8 +47,8 @@ export default defineConfig({
       ],
       plugins: [
         typedocPlugin({
-          entryPoints: ['../chrome-profile-fetch/src/index.ts'],
-          tsconfig: '../chrome-profile-fetch/tsconfig.esm.json',
+          entryPoints: ['../chromefetch/src/index.ts'],
+          tsconfig: '../chromefetch/tsconfig.esm.json',
           output: 'reference/generated',
           sidebar: {
             label: 'API reference',

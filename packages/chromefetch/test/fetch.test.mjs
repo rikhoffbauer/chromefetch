@@ -164,7 +164,7 @@ test('ChromeCookieStore keeps host-only cookies scoped to the exact host', async
 
 test('ChromeCookieStore invalidates its cache when the cookie DB mtime changes', async () => {
   await withFakeSqlite3(async () => {
-    const baseDir = await mkdtemp(join(tmpdir(), 'chrome-profile-fetch-cache-'));
+    const baseDir = await mkdtemp(join(tmpdir(), 'chromefetch-cache-'));
     const profileDir = join(baseDir, 'Default');
     const networkDir = join(profileDir, 'Network');
     const dbPath = join(networkDir, 'Cookies');

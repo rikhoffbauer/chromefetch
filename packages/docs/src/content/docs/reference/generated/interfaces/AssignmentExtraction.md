@@ -5,7 +5,7 @@ prev: false
 title: "AssignmentExtraction"
 ---
 
-Defined in: [types.ts:89](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L89)
+Defined in: [types.ts:89](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L89)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [types.ts:89](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **data?**: `unknown`
 
-Defined in: [types.ts:93](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L93)
+Defined in: [types.ts:93](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L93)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [types.ts:93](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **globalName**: `string`
 
-Defined in: [types.ts:91](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L91)
+Defined in: [types.ts:91](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L91)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [types.ts:91](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **parseError?**: `string`
 
-Defined in: [types.ts:94](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L94)
+Defined in: [types.ts:94](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L94)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [types.ts:94](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **raw**: `string`
 
-Defined in: [types.ts:92](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L92)
+Defined in: [types.ts:92](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L92)
 
 ***
 
@@ -45,4 +45,4 @@ Defined in: [types.ts:92](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **scriptIndex**: `number`
 
-Defined in: [types.ts:90](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L90)
+Defined in: [types.ts:90](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L90)

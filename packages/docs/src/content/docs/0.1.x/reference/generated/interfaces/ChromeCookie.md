@@ -6,7 +6,7 @@ title: ChromeCookie
 slug: 0.1.x/reference/generated/interfaces/chromecookie
 ---
 
-Defined in: [types.ts:38](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L38)
+Defined in: [types.ts:38](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L38)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [types.ts:38](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **creationDate?**: `Date` | `null`
 
-Defined in: [types.ts:52](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L52)
+Defined in: [types.ts:52](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L52)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [types.ts:52](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **domain**: `string`
 
-Defined in: [types.ts:39](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L39)
+Defined in: [types.ts:39](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L39)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [types.ts:39](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **expiresAt?**: `Date` | `null`
 
-Defined in: [types.ts:54](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L54)
+Defined in: [types.ts:54](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L54)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: [types.ts:54](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **hasExpires**: `boolean`
 
-Defined in: [types.ts:48](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L48)
+Defined in: [types.ts:48](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L48)
 
 ***
 
@@ -46,7 +46,7 @@ Defined in: [types.ts:48](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **hostOnly**: `boolean`
 
-Defined in: [types.ts:41](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L41)
+Defined in: [types.ts:41](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L41)
 
 True when the cookie was set without a Domain attribute and must only match the exact host.
 
@@ -56,7 +56,7 @@ True when the cookie was set without a Domain attribute and must only match the 
 
 > **httpOnly**: `boolean`
 
-Defined in: [types.ts:47](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L47)
+Defined in: [types.ts:47](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L47)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [types.ts:47](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **lastAccessDate?**: `Date` | `null`
 
-Defined in: [types.ts:53](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L53)
+Defined in: [types.ts:53](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L53)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [types.ts:53](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **name**: `string`
 
-Defined in: [types.ts:43](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L43)
+Defined in: [types.ts:43](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L43)
 
 ***
 
@@ -80,7 +80,7 @@ Defined in: [types.ts:43](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **path**: `string`
 
-Defined in: [types.ts:45](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L45)
+Defined in: [types.ts:45](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L45)
 
 ***
 
@@ -88,7 +88,7 @@ Defined in: [types.ts:45](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **persistent**: `boolean`
 
-Defined in: [types.ts:49](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L49)
+Defined in: [types.ts:49](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L49)
 
 ***
 
@@ -96,7 +96,7 @@ Defined in: [types.ts:49](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **sameSite?**: `number` | `null`
 
-Defined in: [types.ts:50](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L50)
+Defined in: [types.ts:50](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L50)
 
 ***
 
@@ -104,7 +104,7 @@ Defined in: [types.ts:50](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **secure**: `boolean`
 
-Defined in: [types.ts:46](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L46)
+Defined in: [types.ts:46](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L46)
 
 ***
 
@@ -112,7 +112,7 @@ Defined in: [types.ts:46](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **session**: `boolean`
 
-Defined in: [types.ts:55](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L55)
+Defined in: [types.ts:55](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L55)
 
 ***
 
@@ -120,7 +120,7 @@ Defined in: [types.ts:55](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **sourceScheme?**: `number` | `null`
 
-Defined in: [types.ts:51](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L51)
+Defined in: [types.ts:51](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L51)
 
 ***
 
@@ -128,7 +128,7 @@ Defined in: [types.ts:51](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **topFrameSite?**: `string` | `null`
 
-Defined in: [types.ts:42](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L42)
+Defined in: [types.ts:42](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L42)
 
 ***
 
@@ -136,4 +136,4 @@ Defined in: [types.ts:42](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **value**: `string`
 
-Defined in: [types.ts:44](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L44)
+Defined in: [types.ts:44](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L44)

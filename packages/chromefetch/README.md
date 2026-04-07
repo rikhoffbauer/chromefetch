@@ -1,4 +1,4 @@
-# chrome-profile-fetch
+# chromefetch
 
 macOS-only TypeScript library for two related jobs:
 
@@ -36,13 +36,13 @@ It targets both **Bun** and **Node.js**.
 ## Install
 
 ```bash
-bun add chrome-profile-fetch keytar
+bun add chromefetch keytar
 ```
 
 Or with npm:
 
 ```bash
-npm install chrome-profile-fetch keytar
+npm install chromefetch keytar
 ```
 
 ## Build and test
@@ -76,7 +76,7 @@ The cookie database is commonly found in the profile as either `Network/Cookies`
 ## Quick start: cookie-aware fetch
 
 ```ts
-import { createChromeProfileFetch } from 'chrome-profile-fetch';
+import { createChromeProfileFetch } from 'chromefetch';
 
 const chromeFetch = createChromeProfileFetch({
   profilePath: '/Users/rikhoffbauer/Library/Application Support/Google/Chrome/Default'
@@ -89,7 +89,7 @@ const html = await response.text();
 ### With partitioned cookies
 
 ```ts
-import { createChromeProfileFetch } from 'chrome-profile-fetch';
+import { createChromeProfileFetch } from 'chromefetch';
 
 const chromeFetch = createChromeProfileFetch({
   profilePath: '/Users/rikhoffbauer/Library/Application Support/Google/Chrome/Default',
@@ -100,7 +100,7 @@ const chromeFetch = createChromeProfileFetch({
 ## Quick start: inspect HTML
 
 ```ts
-import { inspectHtml } from 'chrome-profile-fetch';
+import { inspectHtml } from 'chromefetch';
 
 const result = inspectHtml(html);
 
@@ -137,7 +137,7 @@ Important options:
 Low-level cookie API backed by Chrome's SQLite database.
 
 ```ts
-import { ChromeCookieStore } from 'chrome-profile-fetch';
+import { ChromeCookieStore } from 'chromefetch';
 
 const store = new ChromeCookieStore({
   profilePath: '/Users/rikhoffbauer/Library/Application Support/Google/Chrome/Default'
@@ -153,7 +153,7 @@ const header = await store.getCookieHeader('https://example.com/app');
 Mutable in-memory jar initialized from `ChromeCookieStore` and then updated from response `Set-Cookie` headers.
 
 ```ts
-import { ChromeCookieJar, ChromeCookieStore } from 'chrome-profile-fetch';
+import { ChromeCookieJar, ChromeCookieStore } from 'chromefetch';
 
 const store = new ChromeCookieStore({
   profilePath: '/Users/rikhoffbauer/Library/Application Support/Google/Chrome/Default'

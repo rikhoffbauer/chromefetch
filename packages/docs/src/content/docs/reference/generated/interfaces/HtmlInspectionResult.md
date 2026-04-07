@@ -5,7 +5,7 @@ prev: false
 title: "HtmlInspectionResult"
 ---
 
-Defined in: [types.ts:97](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L97)
+Defined in: [types.ts:97](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L97)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [types.ts:97](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **assignments**: [`AssignmentExtraction`](/reference/generated/interfaces/assignmentextraction/)[]
 
-Defined in: [types.ts:103](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L103)
+Defined in: [types.ts:103](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L103)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [types.ts:103](https://github.com/rikhoffbauer/chromefetch/blob/b74f
 
 > **detections**: `Record`\<`string`, `unknown`\>
 
-Defined in: [types.ts:104](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L104)
+Defined in: [types.ts:104](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L104)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [types.ts:104](https://github.com/rikhoffbauer/chromefetch/blob/b74f
 
 > **htmlLength**: `number`
 
-Defined in: [types.ts:98](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L98)
+Defined in: [types.ts:98](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L98)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [types.ts:98](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > **jsonLd**: [`JsonScriptPayload`](/reference/generated/interfaces/jsonscriptpayload/)[]
 
-Defined in: [types.ts:102](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L102)
+Defined in: [types.ts:102](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L102)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [types.ts:102](https://github.com/rikhoffbauer/chromefetch/blob/b74f
 
 > **jsonScripts**: [`JsonScriptPayload`](/reference/generated/interfaces/jsonscriptpayload/)[]
 
-Defined in: [types.ts:101](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L101)
+Defined in: [types.ts:101](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L101)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [types.ts:101](https://github.com/rikhoffbauer/chromefetch/blob/b74f
 
 > **scripts**: [`ScriptTag`](/reference/generated/interfaces/scripttag/)[]
 
-Defined in: [types.ts:100](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L100)
+Defined in: [types.ts:100](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L100)
 
 ***
 
@@ -61,4 +61,4 @@ Defined in: [types.ts:100](https://github.com/rikhoffbauer/chromefetch/blob/b74f
 
 > `optional` **title?**: `string`
 
-Defined in: [types.ts:99](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L99)
+Defined in: [types.ts:99](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L99)

@@ -13,7 +13,7 @@ export async function fileExists(path: string): Promise<boolean> {
 }
 
 export async function withTemporaryCopy<T>(sourcePath: string, run: (tempPath: string) => Promise<T>): Promise<T> {
-  const tempDir = await mkdtemp(join(tmpdir(), 'chrome-profile-fetch-'));
+  const tempDir = await mkdtemp(join(tmpdir(), 'chromefetch-'));
   const tempPath = join(tempDir, basename(sourcePath));
   await copyFile(sourcePath, tempPath);
   try {

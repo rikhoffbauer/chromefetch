@@ -6,7 +6,7 @@ title: ChromeCookieStore
 slug: 0.1.x/reference/generated/classes/chromecookiestore
 ---
 
-Defined in: [chrome/cookies.ts:15](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/cookies.ts#L15)
+Defined in: [chrome/cookies.ts:15](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/cookies.ts#L15)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: [chrome/cookies.ts:15](https://github.com/rikhoffbauer/chromefetch/b
 
 > **new ChromeCookieStore**(`options`): `ChromeCookieStore`
 
-Defined in: [chrome/cookies.ts:22](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/cookies.ts#L22)
+Defined in: [chrome/cookies.ts:22](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/cookies.ts#L22)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: [chrome/cookies.ts:22](https://github.com/rikhoffbauer/chromefetch/b
 
 > **getCookieHeader**(`url`, `options?`): `Promise`\<`string`>
 
-Defined in: [chrome/cookies.ts:38](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/cookies.ts#L38)
+Defined in: [chrome/cookies.ts:38](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/cookies.ts#L38)
 
 #### Parameters
 
@@ -54,7 +54,7 @@ Defined in: [chrome/cookies.ts:38](https://github.com/rikhoffbauer/chromefetch/b
 
 > **getCookies**(): `Promise`\<[`ChromeCookie`](/0.1.x/reference/generated/interfaces/chromecookie/)\[]>
 
-Defined in: [chrome/cookies.ts:34](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/cookies.ts#L34)
+Defined in: [chrome/cookies.ts:34](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/cookies.ts#L34)
 
 #### Returns
 
@@ -66,7 +66,7 @@ Defined in: [chrome/cookies.ts:34](https://github.com/rikhoffbauer/chromefetch/b
 
 > **getMatchingCookies**(`url`, `options?`): `Promise`\<[`ChromeCookie`](/0.1.x/reference/generated/interfaces/chromecookie/)\[]>
 
-Defined in: [chrome/cookies.ts:42](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/cookies.ts#L42)
+Defined in: [chrome/cookies.ts:42](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/cookies.ts#L42)
 
 #### Parameters
 
@@ -88,7 +88,7 @@ Defined in: [chrome/cookies.ts:42](https://github.com/rikhoffbauer/chromefetch/b
 
 > **refresh**(): `Promise`\<`void`>
 
-Defined in: [chrome/cookies.ts:30](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/cookies.ts#L30)
+Defined in: [chrome/cookies.ts:30](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/cookies.ts#L30)
 
 #### Returns
 

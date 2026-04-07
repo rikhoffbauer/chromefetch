@@ -99,7 +99,7 @@ interface HtmlInspectionResult {
 ## Custom extractor example
 
 ```ts
-import { inspectHtml, type HtmlExtractor } from 'chrome-profile-fetch';
+import { inspectHtml, type HtmlExtractor } from 'chromefetch';
 
 const extractor: HtmlExtractor = {
   name: 'my-app',

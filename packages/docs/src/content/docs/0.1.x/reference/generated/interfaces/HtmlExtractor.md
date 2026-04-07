@@ -6,7 +6,7 @@ title: HtmlExtractor
 slug: 0.1.x/reference/generated/interfaces/htmlextractor
 ---
 
-Defined in: [types.ts:107](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L107)
+Defined in: [types.ts:107](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L107)
 
 ## Type Parameters
 
@@ -20,7 +20,7 @@ Defined in: [types.ts:107](https://github.com/rikhoffbauer/chromefetch/blob/b74f
 
 > **name**: `string`
 
-Defined in: [types.ts:108](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L108)
+Defined in: [types.ts:108](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L108)
 
 ## Methods
 
@@ -28,7 +28,7 @@ Defined in: [types.ts:108](https://github.com/rikhoffbauer/chromefetch/blob/b74f
 
 > **extract**(`document`): `T` | `undefined`
 
-Defined in: [types.ts:109](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L109)
+Defined in: [types.ts:109](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L109)
 
 #### Parameters
 

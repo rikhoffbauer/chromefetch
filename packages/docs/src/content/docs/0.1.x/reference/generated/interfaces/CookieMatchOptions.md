@@ -6,7 +6,7 @@ title: CookieMatchOptions
 slug: 0.1.x/reference/generated/interfaces/cookiematchoptions
 ---
 
-Defined in: [types.ts:58](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L58)
+Defined in: [types.ts:58](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L58)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [types.ts:58](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **now?**: `Date`
 
-Defined in: [types.ts:60](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L60)
+Defined in: [types.ts:60](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L60)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [types.ts:60](https://github.com/rikhoffbauer/chromefetch/blob/b74fe
 
 > `optional` **topFrameSite?**: `string`
 
-Defined in: [types.ts:59](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/types.ts#L59)
+Defined in: [types.ts:59](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/types.ts#L59)

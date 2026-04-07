@@ -1,4 +1,4 @@
-# chrome-profile-fetch
+# chromefetch
 
 ## 0.1.0
 

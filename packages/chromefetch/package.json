@@ -1,5 +1,5 @@
 {
-  "name": "chrome-profile-fetch",
+  "name": "chromefetch",
   "version": "0.1.0",
   "description": "macOS Chrome-profile-aware fetch and HTML app-state extraction for Bun and Node.js.",
   "license": "MIT",

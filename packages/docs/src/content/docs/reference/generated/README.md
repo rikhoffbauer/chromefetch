@@ -2,7 +2,7 @@
 editUrl: false
 next: false
 prev: false
-title: "chrome-profile-fetch"
+title: "chromefetch"
 ---
 
 ## Classes

@@ -5,8 +5,8 @@
     "": {
       "name": "chrome-profile-fetch",
     },
-    "packages/chrome-profile-fetch": {
-      "name": "chrome-profile-fetch",
+    "packages/chromefetch": {
+      "name": "chromefetch",
       "version": "0.1.0",
       "dependencies": {
         "keytar": "^7.9.0",
@@ -21,7 +21,7 @@
       "dependencies": {
         "@astrojs/starlight": "^0.38.3",
         "astro": "^6.1.4",
-        "chrome-profile-fetch": "workspace:*",
+        "chromefetch": "workspace:*",
         "starlight-changelogs": "^0.5.0",
         "starlight-copy-button": "github:dionysuzx/starlight-copy-button",
         "starlight-github-alerts": "^0.2.0",
@@ -503,7 +503,7 @@
 
     "chownr": ["chownr@1.1.4", "", {}, "sha512-jJ0bqzaylmJtVnNgzTeSOs8DPavpbYgEr/b0YL8/2GO3xJEhInFmhKMUnEJQjZumK7KXGFhUy89PrsJWlakBVg=="],
 
-    "chrome-profile-fetch": ["chrome-profile-fetch@workspace:packages/chrome-profile-fetch"],
+    "chromefetch": ["chromefetch@workspace:packages/chromefetch"],
 
     "ci-info": ["ci-info@4.4.0", "", {}, "sha512-77PSwercCZU2Fc4sX94eF8k8Pxte6JAwL4/ICZLFjJLqegs7kCuAsqqj/70NQF6TvDpgFjkubQB2FW2ZZddvQg=="],
 

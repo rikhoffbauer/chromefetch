@@ -6,7 +6,7 @@ title: ChromeCookieJar
 slug: 0.1.x/reference/generated/classes/chromecookiejar
 ---
 
-Defined in: [chrome/jar.ts:10](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/jar.ts#L10)
+Defined in: [chrome/jar.ts:10](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/jar.ts#L10)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: [chrome/jar.ts:10](https://github.com/rikhoffbauer/chromefetch/blob/
 
 > **new ChromeCookieJar**(`store`, `options?`): `ChromeCookieJar`
 
-Defined in: [chrome/jar.ts:15](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/jar.ts#L15)
+Defined in: [chrome/jar.ts:15](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/jar.ts#L15)
 
 #### Parameters
 
@@ -36,7 +36,7 @@ Defined in: [chrome/jar.ts:15](https://github.com/rikhoffbauer/chromefetch/blob/
 
 > **getCookieHeader**(`url`, `options?`): `Promise`\<`string`>
 
-Defined in: [chrome/jar.ts:42](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/jar.ts#L42)
+Defined in: [chrome/jar.ts:42](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/jar.ts#L42)
 
 #### Parameters
 
@@ -58,7 +58,7 @@ Defined in: [chrome/jar.ts:42](https://github.com/rikhoffbauer/chromefetch/blob/
 
 > **getCookies**(): `Promise`\<[`ChromeCookie`](/0.1.x/reference/generated/interfaces/chromecookie/)\[]>
 
-Defined in: [chrome/jar.ts:25](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/jar.ts#L25)
+Defined in: [chrome/jar.ts:25](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/jar.ts#L25)
 
 #### Returns
 
@@ -70,7 +70,7 @@ Defined in: [chrome/jar.ts:25](https://github.com/rikhoffbauer/chromefetch/blob/
 
 > **getMatchingCookies**(`url`, `options?`): `Promise`\<[`ChromeCookie`](/0.1.x/reference/generated/interfaces/chromecookie/)\[]>
 
-Defined in: [chrome/jar.ts:31](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/jar.ts#L31)
+Defined in: [chrome/jar.ts:31](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/jar.ts#L31)
 
 #### Parameters
 
@@ -92,7 +92,7 @@ Defined in: [chrome/jar.ts:31](https://github.com/rikhoffbauer/chromefetch/blob/
 
 > **refreshFromProfile**(): `Promise`\<`void`>
 
-Defined in: [chrome/jar.ts:20](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/jar.ts#L20)
+Defined in: [chrome/jar.ts:20](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/jar.ts#L20)
 
 #### Returns
 
@@ -104,7 +104,7 @@ Defined in: [chrome/jar.ts:20](https://github.com/rikhoffbauer/chromefetch/blob/
 
 > **setCookie**(`setCookieHeader`, `requestUrl`, `options?`): `Promise`\<`void`>
 
-Defined in: [chrome/jar.ts:53](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/jar.ts#L53)
+Defined in: [chrome/jar.ts:53](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/jar.ts#L53)
 
 #### Parameters
 
@@ -130,7 +130,7 @@ Defined in: [chrome/jar.ts:53](https://github.com/rikhoffbauer/chromefetch/blob/
 
 > **updateFromResponse**(`response`, `requestUrl?`, `options?`): `Promise`\<`void`>
 
-Defined in: [chrome/jar.ts:68](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chrome-profile-fetch/src/chrome/jar.ts#L68)
+Defined in: [chrome/jar.ts:68](https://github.com/rikhoffbauer/chromefetch/blob/b74fe58d4ec090bc88d1e4b8814f8f35410745e6/packages/chromefetch/src/chrome/jar.ts#L68)
 
 #### Parameters
 

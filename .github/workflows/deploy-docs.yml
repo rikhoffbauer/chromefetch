@@ -5,8 +5,8 @@ on:
     branches: [main]
     paths:
       - 'packages/docs/**'
-      - 'packages/chrome-profile-fetch/src/**'
-      - 'packages/chrome-profile-fetch/CHANGELOG.md'
+      - 'packages/chromefetch/src/**'
+      - 'packages/chromefetch/CHANGELOG.md'
   workflow_dispatch:
 
 permissions:

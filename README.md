@@ -4,7 +4,7 @@ This repository is now a Bun workspace monorepo.
 
 ## Workspace layout
 
-- `packages/chrome-profile-fetch` - the published library package.
+- `packages/chromefetch` - the published library package.
 - `packages/docs` - the Starlight documentation site generator package.
 
 ## Commands
@@ -28,7 +28,7 @@ bun run docs:preview
 
 The library README lives here:
 
-- `packages/chrome-profile-fetch/README.md`
+- `packages/chromefetch/README.md`
 
 The documentation site source lives here:
 

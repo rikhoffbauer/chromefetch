@@ -4,16 +4,16 @@
   "workspaces": [
     "packages/*"
   ],
-  "description": "Bun workspace monorepo for chrome-profile-fetch and related packages.",
+  "description": "Bun workspace monorepo for chromefetch and related packages.",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "cd packages/chrome-profile-fetch && bun run build",
+    "build": "cd packages/chromefetch && bun run build",
     "build:docs": "cd packages/docs && bun run build",
-    "test": "cd packages/chrome-profile-fetch && bun run test",
-    "test:bun": "cd packages/chrome-profile-fetch && bun run test:bun",
-    "test:node": "cd packages/chrome-profile-fetch && bun run test:node",
-    "check": "cd packages/chrome-profile-fetch && bun run check",
+    "test": "cd packages/chromefetch && bun run test",
+    "test:bun": "cd packages/chromefetch && bun run test:bun",
+    "test:node": "cd packages/chromefetch && bun run test:node",
+    "check": "cd packages/chromefetch && bun run check",
     "check:docs": "cd packages/docs && bun run check",
     "docs:dev": "cd packages/docs && bun run dev",
     "docs:preview": "cd packages/docs && bun run preview"
