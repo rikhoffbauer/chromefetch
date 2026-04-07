@@ -201,6 +201,7 @@ See:
 
 ## Docs
 
-- `docs/architecture.md`
-- `docs/api.md`
-- `docs/html-extraction.md`
+- `../docs`
+- `../docs/src/content/docs/guides/architecture.mdx`
+- `../docs/src/content/docs/reference/api.mdx`
+- `../docs/src/content/docs/guides/html-extraction.mdx`
